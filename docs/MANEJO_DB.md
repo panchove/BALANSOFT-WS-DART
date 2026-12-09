@@ -723,7 +723,6 @@ Controlada por `API_DOCS_ENABLED`. **Las estaciones (WServer) la tienen activa**
 | `SEMAFORO.md` | Vigente | Ciclo del semáforo de pesaje y su integración (canales, comandos, fases/luces y vigilante del backend) |
 | `ARCH.md` | Requiere actualización | Añadir dos PostgreSQL + `APP_ROLE` |
 | `PRD.md` | Requiere actualización | 1 empresa/máquina; licencia fuera de BD local |
-| `IMPLEMENTADO.md` | Requiere actualización | Tablas por rol; endpoints condicionales |
 | `DEPLOY.md` | Requiere actualización | Dos despliegues; `setup_db_server/local` |
 | `RESUMEN-API-LICENCIAS.md` | Requiere actualización | Licencia en `balansoft_ws.cuentas` |
 | `MODEL.md` | Vigente | Reglas de negocio, cálculos, kardex |
@@ -973,7 +972,7 @@ corregir la dirección.
 - `NAV.md` — Mapa de navegación y atajos de teclado
 - `ARCH.md` — Decisiones de arquitectura (a actualizar)
 - `PRD.md` — Fuente de verdad del negocio (a actualizar)
-- `IMPLEMENTADO.md` — Inventario de lo construido (a actualizar)
+- `SDD.md` — Diseño de software consolidado (datos, flujos, interfaces, trazabilidad)
 - `DEPLOY.md` — Despliegue (a actualizar)
 - `RESUMEN-API-LICENCIAS.md` — Validación de licencias (a actualizar)
 

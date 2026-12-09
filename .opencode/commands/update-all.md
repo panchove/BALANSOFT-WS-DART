@@ -1,5 +1,5 @@
 ---
-description: Analiza ACTUAR.md y AGENTS.md, verifica el estado actual del proyecto y ejecuta únicamente las tareas pendientes.
+description: Analiza AGENTS.md (Deuda técnica y Pendientes aceptados) y docs/SDD.md, verifica el estado actual del proyecto y ejecuta únicamente las tareas pendientes.
 ---
 
 # Update All Command
@@ -8,13 +8,13 @@ Cuando el usuario ejecute `/update-all`, sigue estrictamente este flujo de traba
 
 ## 1. Lectura de Fuentes
 Lee detenidamente el contenido de los siguientes archivos en la raíz del proyecto:
-- `ACTUAR.md`
-- `AGENTS.md`
+- `AGENTS.md` — secciones «Deuda técnica conocida» y «Pendientes aceptados»
+- `docs/SDD.md` — marcadores `[PENDIENTE: …]` y §9.2.3 «Desviaciones»
 
 ## 2. Verificación y Comparación (Auditoría previa)
 Antes de realizar cualquier modificación, analiza el estado actual del código y del proyecto para verificar qué elementos de la lista ya han sido cumplidos o implementados:
 - Inspecciona los archivos, clases, funciones, componentes o configuraciones del sistema relevantes.
-- Compara lo que se solicita en `ACTUAR.md` y `AGENTS.md` contra la implementación real en el código base.
+- Compara lo que se solicita en `AGENTS.md` y `docs/SDD.md` contra la implementación real en el código base.
 - Identifica y descarta las tareas que **ya estén completamente resueltas o integradas**.
 
 ## 3. Reporte de Diagnóstico

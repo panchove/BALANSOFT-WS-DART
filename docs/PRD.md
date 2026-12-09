@@ -4,7 +4,7 @@
 **Fecha:** 2026-10-26
 **Estado:** Propuesta inicial — requiere validación del equipo de producto
 **Autor:** Análisis consolidado a partir de la documentación existente
-**Fuente:** `constitution.md`, `TERMINOS_CONDICIONES.md`, `MANEJO_DB.md`, `SESIONES.md`, `PLANES-PAGOS.md`, `MODELO_ESTANDAR.md`, `NAV.md`, `SEMAFORO.md`, `DISPOSITIVOS.md`, `BALANZAS_SOPORTADAS.md`, `I18N_Y_ONBOARDING.md`, `OBSERVABILIDAD.md`, `USO-API.md`, `AGENTS.md`, `ACTUAR.md`, `CHANGELOG.md`
+**Fuente:** `constitution.md`, `TERMINOS_CONDICIONES.md`, `MANEJO_DB.md`, `SESIONES.md`, `PLANES-PAGOS.md`, `MODELO_ESTANDAR.md`, `NAV.md`, `SEMAFORO.md`, `DISPOSITIVOS.md`, `BALANZAS_SOPORTADAS.md`, `I18N_Y_ONBOARDING.md`, `OBSERVABILIDAD.md`, `USO-API.md`, `AGENTS.md`, `AGENTS.md`, `CHANGELOG.md`
 
 > **Nota:** Este documento es un esqueleto. Los campos marcados con `[DECISIÓN PENDIENTE]` requieren que el equipo de producto (no solo desarrollo) confirme la decisión. Los marcados con `[A VALIDAR]` requieren verificación con cliente real o con el Proveedor.
 
@@ -27,12 +27,12 @@ BALANSOFT-WS resuelve esto mediante una arquitectura **offline-first** donde la 
 ### 1.3. Objetivos medibles
 | Objetivo                 | Métrica                                                           | Fuente                                     |
 |--------------------------|-------------------------------------------------------------------|--------------------------------------------|
-| Operación sin red        | 100% de pesajes y tickets funcionan offline                       | `MANEJO_DB.md` §8.3, `ACTUAR.md`           |
-| Rendimiento              | p50 < 50 ms, p95 < 200 ms en endpoints de listado                 | `OBSERVABILIDAD.md`, `ACTUAR.md` (P2c)     |
+| Operación sin red        | 100% de pesajes y tickets funcionan offline                       | `MANEJO_DB.md` §8.3, `AGENTS.md`           |
+| Rendimiento              | p50 < 50 ms, p95 < 200 ms en endpoints de listado                 | `OBSERVABILIDAD.md`, `AGENTS.md` (P2c, historial 3.8)     |
 | Inmutabilidad del peso   | 0 ediciones de peso capturado; 100% de ajustes manuales auditados | `constitution.md` §4, `MODELO_ESTANDAR.md` |
 | Aislamiento multi-tenant | 0 fugas entre empresas verificadas por test                       | `AGENTS.md`, `OBSERVABILIDAD.md` §6        |
 | Cobertura de idiomas     | es/en/pt al 100% en UI, tickets y reportes                        | `I18N_Y_ONBOARDING.md`                     |
-| Estabilidad              | 0 bugs bloqueantes abiertos                                       | `ACTUAR.md`                                |
+| Estabilidad              | 0 bugs bloqueantes abiertos                                       | `AGENTS.md`                                |
 
 ---
 
@@ -79,7 +79,7 @@ BALANSOFT-WS resuelve esto mediante una arquitectura **offline-first** donde la 
 ### 3.2. Fuera del alcance
 - **Instaladores** (Linux `.deb`, Windows Inno, Android APK): `MANEJO_DB.md` los declara fuera de alcance "por ahora".
 - **Alta disponibilidad:** `OBSERVABILIDAD.md` §8 la declara innecesaria para una estación.
-- **TLS/HTTPS en producción:** pendiente (P3 en `ACTUAR.md`), requiere dominio y certificado.
+- **TLS/HTTPS en producción:** pendiente (P3 en `AGENTS.md` → Pendientes aceptados), requiere dominio y certificado.
 - **Firma de código del WServer:** pendiente (H4), requiere certificados.
 - **Canal de notificación de alertas (correo/Slack):** pendiente de infraestructura (`OBSERVABILIDAD.md` §8).
 - **Panel del proveedor en otros idiomas:** `I18N_Y_ONBOARDING.md` §6 lo marca como "se traduce después".
@@ -237,7 +237,7 @@ Existe una **contradicción directa** entre documentos:
 
 | ID              | Requisito                                              | Criterio                             | Fuente                     |
 |-----------------|--------------------------------------------------------|--------------------------------------|----------------------------|
-| REQ-NF-PERF-001 | p50 < 50 ms, p95 < 200 ms en endpoints de listado      | Medido con 50k boletos               | `ACTUAR.md` P2             |
+| REQ-NF-PERF-001 | p50 < 50 ms, p95 < 200 ms en endpoints de listado      | Medido con 50k boletos               | `AGENTS.md` (P2, historial 3.7)             |
 | REQ-NF-SEC-001  | Multi-tenant: toda query filtra por `id_empresa`       | 0 excepciones; verificado por test   | `constitution.md` §1       |
 | REQ-NF-SEC-002  | JWT con Ed25519 para firma de licencias                | Firma verificada en cada `/validate` | `USO-API.md` §6            |
 | REQ-NF-SEC-003  | Rate limiting (documentado su límite por worker)       | Redis pendiente                      | `AGENTS.md` D5             |
@@ -280,7 +280,7 @@ Existe una **contradicción directa** entre documentos:
 
 ## 9. Roadmap y Priorización
 
-Basado en `ACTUAR.md` y el análisis de este PRD:
+Basado en `AGENTS.md` (Deuda técnica y Pendientes aceptados) y el análisis de este PRD:
 
 ### Fase 0: Resolución de ambigüedades (inmediato)
 1.  **Resolver la contradicción Básico/Premium** (§4.3). Sin esto, no se puede priorizar correctamente.
@@ -290,7 +290,7 @@ Basado en `ACTUAR.md` y el análisis de este PRD:
 5.  **Crear el PRD autoritativo** (este documento, tras validación).
 
 ### Fase 1: Cierre técnico (corto plazo, ~1 semana)
-- F1: Regenerar `balansoft-ws-local.sql` desde el esquema real (`ACTUAR.md` §7).
+- F1: Regenerar `balansoft-ws-local.sql` desde el esquema real (pendiente heredado del antiguo `AGENTS.md` §7).
 - F2: Decidir sobre la tabla `configuraciones` (eliminar o añadir `id_empresa` a la PK).
 - D7: Decidir el título del ticket (PDF vs. Flutter).
 - D8: Cerrar el síntoma original del "instalador no termina en modo operador".
@@ -337,7 +337,7 @@ Basado en `ACTUAR.md` y el análisis de este PRD:
 - `OBSERVABILIDAD.md` — Métricas y alertas.
 - `USO-API.md` — Integración del cliente de licencias.
 - `AGENTS.md` — Reglas técnicas y comandos.
-- `ACTUAR.md` — Pendientes técnicos.
+- `AGENTS.md` — Deuda técnica y pendientes aceptados.
 - `CHANGELOG.md` — Historia de cambios.
 
 ### C. Preguntas abiertas para el equipo de producto

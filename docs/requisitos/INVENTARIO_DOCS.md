@@ -10,9 +10,8 @@
 
 ```
 docs/
-├── *.md (13 archivos raíz)
+├── *.md (20 archivos raíz, incl. SDD.md)
 ├── evidencia/ (3 archivos)
-├── DOCUMENTACION VIEJA/ (7 archivos + legacy/)
 ├── requisitos/ (carpeta de trabajo actual)
 specs/ (en raíz, no en docs/)
 └── 001-tipografia-config/ (spec formal + plan + tasks + evidencia)
@@ -25,6 +24,7 @@ specs/ (en raíz, no en docs/)
 | Archivo                   | Propósito                                                                     | Estado                     | IDs propios               | Tipo fuente                           |
 |---------------------------|-------------------------------------------------------------------------------|----------------------------|---------------------------|---------------------------------------|
 | `MANEJO_DB.md`            | Arquitectura de dos BD, setup dev, flujo login, estado y plan                 | **Vigente / Autoritativa** | No (usa REQ-FN/AR/INT/UX) | Arquitectura + Requisitos             |
+| `SDD.md`                  | Diseño de software: arquitectura, datos, flujos, interfaces, calidad y deuda  | **Vigente / Autoritativa** | Sí (AR-001…AR-012)        | Diseño + Trazabilidad                 |
 | `NAV.md`                  | Navegación/sidebar, claves de menú, índices                                   | **Vigente / Autoritativa** | No                        | UI/UX                                 |
 | `INPUTS_MAP.md`           | Atajos de teclado de la UI                                                    | **Vigente / Autoritativa** | No                        | UX                                    |
 | `MODELO_ESTANDAR.md`      | Roles y reglas de negocio invariables                                         | **Vigente / Autoritativa** | No                        | Reglas de negocio                     |
@@ -37,7 +37,7 @@ specs/ (en raíz, no en docs/)
 | `SEMAFORO.md`             | Ciclo del semáforo, integración, API, HAL                                     | **Vigente / Autoritativa** | No                        | RF + RB SEMAFORO                      |
 | `DISPOSITIVOS.md`         | Dispositivos de campo (básculas, indicadores, semáforos, cámaras, impresoras) | **Vigente / Autoritativa** | No                        | RF DEVICES                            |
 | `TERMINOS_CONDICIONES.md` | Contrato comercial, tiers, features, SLA                                      | **Vigente / Contrato**     | No                        | RB Comercial (CONTRADICCIÓN conocida) |
-| `constitution.md`         | Reglas invariables del proyecto (5 reglas)                                    | **Vigente / Constitución** | No                        | Principios arquitectónicos            |
+| `CONSTITUTION.md`         | Reglas invariables del proyecto (5 reglas)                                    | **Vigente / Constitución** | No                        | Principios arquitectónicos            |
 
 ---
 
@@ -62,20 +62,9 @@ specs/ (en raíz, no en docs/)
 
 ---
 
-## 4. docs/DOCUMENTACION VIEJA/ — LEGACY (NO AUTORITATIVO)
+## 4. Legado eliminado (2026-12-09)
 
-| Archivo                                | Propósito                                             | Estado     | IDs propios                  | Tipo fuente               |
-|----------------------------------------|-------------------------------------------------------|------------|------------------------------|---------------------------|
-| `PRD.md`                               | PRD v2.0 (re-alineación a stack real FastAPI/Flutter) | **Legacy** | REQ-FN/NF/AR/INT/UX (viejos) | Requisitos históricos     |
-| `ARCH.md`                              | Arquitectura v2.0 (stack real, sin HAL en backend)    | **Legacy** | REQ-NF-ARQ-XXX               | Arquitectura histórica    |
-| `MODEL.md`                             | Workflow/formulario, cálculos, kardex, tolerancias    | **Legacy** | No (descripción operativa)   | Modelo de datos histórico |
-| `IMPLEMENTADO.md`                      | Inventario v2.2 (lo construido verificado vs código)  | **Legacy** | No                           | Inventario histórico      |
-| `DEPLOY.md`                            | Despliegue (systemd, nginx, scripts)                  | **Legacy** | No                           | Ops histórico             |
-| `RESUMEN-API-LICENCIAS.md`             | Resumen API licencias                                 | **Legacy** | No                           | API histórico             |
-| `UI-UX.md`                             | UI/UX (Modern Flat UI / MetroSet)                     | **Legacy** | No                           | UI histórico              |
-| `legacy/DOCUMENTACION-BALANSOFT-WS.md` | Doc paralela NO autoritativa (.NET/WinForms)          | **Legacy** | No                           | Legacy profundo           |
-
-**Nota:** La carpeta `DOCUMENTACION VIEJA` tiene espacio y mayúsculas en el nombre. Usar comillas en comandos shell.
+`docs/DOCUMENTACION VIEJA/` (PRD, ARCH, MODEL, IMPLEMENTADO, DEPLOY, RESUMEN-API-LICENCIAS, UI-UX y `legacy/`), `ACTUAR.md`, `NEUVOS_CAMBIOS_REALIZAR.md` e `INDICADORES.md` se eliminaron del árbol. Siguen disponibles en el historial de git (`git log -- "docs/DOCUMENTACION VIEJA"`).
 
 ---
 
@@ -106,7 +95,7 @@ specs/ (en raíz, no en docs/)
 | I18N          | I18N_Y_ONBOARDING.md, NAV.md                           | Spec 001 (i18n claves) | —            | PRD.md, ARCH.md                               |
 | OBSERVABILITY | OBSERVABILIDAD.md, MANEJO_DB.md                        | —                      | —            | ARCH.md                                       |
 | INSTALLER     | I18N_Y_ONBOARDING.md, MANEJO_DB.md §9-13               | —                      | —            | PRD.md, ARCH.md                               |
-| WSERVER       | MANEJO_DB.md §11.5, scripts/                           | —                      | —            | ARCH.md, IMPLEMENTADO.md                      |
+| WSERVER       | MANEJO_DB.md §11.5, scripts/                           | —                      | —            | — (legado eliminado)                      |
 | PRINTING      | DISPOSITIVOS.md, USO-API.md                            | Spec 001 (ticket)      | —            | PRD.md §5.5, ARCH.md                          |
 
 ---
@@ -133,4 +122,4 @@ specs/ (en raíz, no en docs/)
 7. **Fase 7**: Extraer criterios de aceptación de tests (`backend/tests/`, `frontend/test/`)
 8. **Fase 8**: Extraer RFs de UI Flutter (`frontend/lib/`)
 9. **Fase 9**: Extraer RFs de instalador y WServer
-10. **Fase 10**: Consolidar + procesar specs/001, evidencia/, DOCUMENTACION VIEJA/
+10. **Fase 10**: Consolidar + procesar specs/001, evidencia/ (el legado ya se eliminó)

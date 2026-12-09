@@ -130,7 +130,7 @@ RB-<DOMINIO>-<NNN>       # Regla de Negocio
 | **PARCIAL**                     | Código existe pero incompleto o con gaps conocidos            | Falta cobertura de casos, hay TODOs, o tests en rojo                                                |
 | **DOCUMENTADO-NO-IMPLEMENTADO** | Solo en docs (MANEJO_DB, TERMINOS, PLANES-PAGOS, specs, etc.) | No hay código ni tests que lo soporten                                                              |
 | **IMPLEMENTADO-NO-DOCUMENTADO** | Solo en código/tests                                          | No aparece en ninguna doc vigente                                                                   |
-| **LEGACY-NO-MIGRADO**           | Solo en docs/DOCUMENTACION VIEJA/                             | Requisito del legacy que no existe en código actual; producto debe decidir si recuperar o descartar |
+| **LEGACY-NO-MIGRADO**           | Solo en el legado eliminado (historial de git de docs/DOCUMENTACION VIEJA/)                             | Requisito del legacy que no existe en código actual; producto debe decidir si recuperar o descartar |
 
 ---
 
@@ -138,10 +138,10 @@ RB-<DOMINIO>-<NNN>       # Regla de Negocio
 
 1. **Código fuente + tests en verde** (`.py`, `.dart`, `.sql`) — **fuente de verdad** (lo que el sistema HACE)
 2. **docs/specs/** — Contratos formales de requisitos con IDs propios (ej. REQ-FN-001 de spec 001)
-3. **docs/*.md raíz** — Documentación vigente (MANEJO_DB.md, NAV.md, MODELO_ESTANDAR.md, SEMAFORO.md, BALANZAS_SOPORTADAS.md, OBSERVABILIDAD.md, USO-API.md, SESIONES.md, PLANES-PAGOS.md, I18N_Y_ONBOARDING.md, AGENTS.md, ACTUAR.md, constitution.md)
+3. **docs/*.md raíz** — Documentación vigente (MANEJO_DB.md, NAV.md, MODELO_ESTANDAR.md, SEMAFORO.md, BALANZAS_SOPORTADAS.md, OBSERVABILIDAD.md, USO-API.md, SESIONES.md, PLANES-PAGOS.md, I18N_Y_ONBOARDING.md, AGENTS.md, constitution.md)
 4. **docs/evidencia/** — Mediciones empíricas (RNF de rendimiento: p50, p95, req/s, umbrales)
 5. **TERMINOS_CONDICIONES.md** — Contrato comercial; puede describir restricciones no enforceadas técnicamente
-6. **docs/DOCUMENTACION VIEJA/** — **NO AUTORITATIVO**; solo para detectar requisitos perdidos
+6. **Legado eliminado** (`docs/DOCUMENTACION VIEJA/`, solo en el historial de git) — **NO AUTORITATIVO**; consultar solo para detectar requisitos perdidos
 
 **Regla de conflicto:** Si hay contradicción entre (1) y (2-5), **el código gana para describir el estado actual**, pero el requisito documentado NO se descarta: se registra como CONTRADICCIÓN para que producto decida.
 

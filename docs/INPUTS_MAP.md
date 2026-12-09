@@ -428,7 +428,7 @@ maximizada**.
 ### 1.2 Resumen de pesos y tolerancia (LECTURA DE PESO)
 
 Bajo la tabla de lectura se muestra el bloque **CONTROL DE PESOS Y TOLERANCIA**
-según `docs/DOCUMENTACION VIEJA/MODEL.md`: fechas de entrada/salida, peso camión,
+según el modelo legado (`docs/DOCUMENTACION VIEJA/MODEL.md`, eliminado; ver historial de git): fechas de entrada/salida, peso camión,
 peso remolque, peso total, **PNT = PTE − PTS**, **PND**, **PDF = PNT − PND**,
 **PDV = PDF / PND (%)**, la tolerancia del producto seleccionado y el
 **Estado** (*DENTRO* / *SOBRE* / *BAJO*) con el rango aceptado `PND ± tol.`.

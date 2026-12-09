@@ -57,7 +57,6 @@ Fuente: Análisis de estructura de código, AGENTS.md, MANEJO_DB.md, NAV.md, MOD
 | `PLANES-PAGOS.md`         | LICENSE (tiers, features) — **CONTRADICCIÓN conocida**                                                    |
 | `TERMINOS_CONDICIONES.md` | LICENSE (Básico/Premium gatea) — **CONTRADICCIÓN conocida**                                               |
 | `AGENTS.md`               | Resumen operativo de todos                                                                                |
-| `ACTUAR.md`               | Plan de acción / backlog                                                                                  |
 | `CHANGELOG.md`            | Historial de cambios por versión                                                                          |
 
 ---
