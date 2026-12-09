@@ -457,7 +457,7 @@ Estas claves son por usuario/dispositivo; el aislamiento multi-tenant se hace so
 
 | Entidad | Valores / rango | Observación |
 |---------|-----------------|-------------|
-| `usuarios.rol` | `ADMIN`, `OPERADOR`, `AUDITOR` (`TRABAJADOR` = alias) | CHECK en BD. **Defecto confirmado:** `pesajes.py:77-78` y `dependencies.py:78` comparan con `SUPERVISOR`, un rol que el CHECK no admite; en la práctica solo ADMIN puede registrar peso manual, anular y editar catálogos. |
+| `usuarios.rol` | `ADMIN`, `OPERADOR`, `AUDITOR` (`TRABAJADOR` = alias) | CHECK en BD. **Corregido (2026-12-09):** `pesajes.py` y `dependencies.py` ya no usan el rol inexistente `SUPERVISOR`; peso manual, anulación y edición de catálogos quedan solo para ADMIN (`tests/test_permisos_pesaje.py`). |
 | `boletos_pesaje.estado_boleto` | `PENDIENTE`, `CERRADO`, `MODIFICADO`, `ANULADO` | Diagrama en §5.3.2. |
 | `kardex.id_movimiento` | 0 = saldo inicial; 1–49 positivos (10 = ingreso por báscula); 50–99 negativos (60 = despacho por báscula) | Coherencia con `conceptos_kardex`. |
 | `conceptos_kardex.signo` | `inicial`, `positivo`, `negativo` | CHECK `chk_ck_signo` (resuelve H-04). |
@@ -837,7 +837,7 @@ Los módulos registran sus rutas en `API_ROUTERS` (local) o `SERVER_ROUTERS` (ce
 | Licencia | Firma Ed25519 verificada con `LICENSE_PUBLIC_KEY_PATH`; anti-replay con `nonce`/`server_time`. |
 | Sesiones | Tope `DEMO`=3; el resto según `max_sesiones`. |
 
-Brechas de autorización conocidas (§9.2.3): **#10** `SUPERVISOR` exigido en `pesajes.py:77-78` y `dependencies.py:78`, rol que no existe en el CHECK; **#11** consultas de `sync_service` por PK sin `id_empresa`. `[PENDIENTE: decidir la corrección de ambas y añadir tests de aislamiento.]`
+Brechas de autorización conocidas (§9.2.3): **#10** `SUPERVISOR` (corregido el 2026-12-09: ahora solo ADMIN); **#11** consultas de `sync_service` por PK sin `id_empresa`. `[PENDIENTE: decidir la corrección de ambas y añadir tests de aislamiento.]`
 
 ### 7.2 Protección de datos sensibles
 
@@ -993,7 +993,7 @@ Las contradicciones deben resolverse en los documentos de origen. Este SDD solo 
 | 7 | Licencia/planes | `PRD.md`, `TERMINOS_CONDICIONES.md` y `USO-API.md` mantienen Básico/Premium. | WS no limita por plan. |
 | 8 | Indicadores | `DISPOSITIVOS.md`: salida esclava, puerto no editable. | Entidad propia + vínculo (`indicador_bridge.py`, migración 034). |
 | 9 | Entorno | `MANEJO_DB.md`: `/api/v1/entorno`. | `/api/v1/environment`. |
-| 10 | Roles | 3 roles. | `pesajes.py:77-78` y `dependencies.py:78` exigen `SUPERVISOR`. |
+| 10 | Roles | 3 roles. | **Corregido (2026-12-09):** `pesajes.py` y `dependencies.py` ya no usan `SUPERVISOR`; solo ADMIN. |
 | 11 | Multi-tenancy | Toda consulta con `id_empresa`. | `sync_service.py` (`_asignar_numero_boleto`, `_registrar_kardex`, `_aplicar_tolerancia`) consulta por PK sin filtro. |
 | 12 | Documentos | `IMPLEMENTADO.md` vigente; `CONTRADICCIONES.md` exigido. | `IMPLEMENTADO.md` eliminado con el legado (2026-12-09); `CONTRADICCIONES.md` no existe. |
 | 13 | Atajos | `Alt+I` = inventario (`INPUTS_MAP`) / ingresos (`NAV`). | Colisión pendiente. |

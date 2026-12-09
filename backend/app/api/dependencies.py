@@ -74,8 +74,12 @@ def idioma_peticion(request: Request) -> str:
 async def require_catalog_manager(
     current_user: Usuario = Depends(get_current_user),
 ) -> Usuario:
-    """Crear/editar/eliminar catálogos: solo ADMIN y SUPERVISOR."""
-    if current_user.rol not in ("ADMIN", "SUPERVISOR"):
+    """Crear/editar/eliminar catálogos: solo ADMIN.
+
+    El antiguo "SUPERVISOR" no existe en el CHECK de ``usuarios.rol``
+    (ADMIN/OPERADOR/AUDITOR) y nunca podía coincidir; se retira.
+    """
+    if current_user.rol != "ADMIN":
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="No tiene permisos para gestionar catálogos",

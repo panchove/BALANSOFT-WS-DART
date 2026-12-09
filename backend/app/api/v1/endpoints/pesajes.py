@@ -4,7 +4,7 @@ Reglas de negocio críticas:
 - Creación inline (get-or-create) para vehículo, remolque, transporte, conductor,
   producto, almacén, balanza y tercero.
 - Un camión no puede tener dos boletos PENDIENTE a la vez (400).
-- Pesaje manual solo para roles ADMIN / SUPERVISOR (403).
+- Pesaje manual y anulación solo para el rol ADMIN (403).
 - Anulación con motivo obligatorio; libera el vehículo si estaba PENDIENTE.
 - Número de boleto secuencial (prefijo configurable) que nunca se reutiliza.
 """
@@ -74,8 +74,10 @@ log = logging.getLogger(__name__)
 
 _SERVICE = WeighingService()
 
-_PERMISOS_PESO_MANUAL = {"ADMIN", "SUPERVISOR"}
-_PERMISOS_ANULACION = {"ADMIN", "SUPERVISOR"}
+# Roles válidos: ADMIN / OPERADOR / AUDITOR (CHECK de usuarios.rol). El antiguo
+# "SUPERVISOR" no existe en la BD y nunca podía coincidir; se retira.
+_PERMISOS_PESO_MANUAL = frozenset({"ADMIN"})
+_PERMISOS_ANULACION = frozenset({"ADMIN"})
 
 
 def _es_admin(user: Usuario) -> bool:
@@ -84,7 +86,7 @@ def _es_admin(user: Usuario) -> bool:
 
 
 def _verificar_peso_manual(es_manual: bool, user: Usuario) -> None:
-    """Solo SUPERVISOR/ADMIN pueden registrar pesos manualmente."""
+    """Solo ADMIN puede registrar pesos manualmente."""
     if es_manual and user.rol not in _PERMISOS_PESO_MANUAL:
         raise HTTPException(
             status_code=403,
@@ -93,7 +95,7 @@ def _verificar_peso_manual(es_manual: bool, user: Usuario) -> None:
 
 
 def _verificar_anulacion(user: Usuario) -> None:
-    """Solo SUPERVISOR/ADMIN pueden anular boletos."""
+    """Solo ADMIN puede anular boletos."""
     if user.rol not in _PERMISOS_ANULACION:
         raise HTTPException(
             status_code=403,
