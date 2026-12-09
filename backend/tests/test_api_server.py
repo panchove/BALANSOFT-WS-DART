@@ -25,6 +25,7 @@ from sqlalchemy.ext.asyncio import (
 from sqlalchemy.pool import NullPool
 
 from app.api.v1.endpoints.servidor import router as server_router
+from app.core.config import settings
 from app.core.database import get_server_db
 from app.core.security import hash_password
 from app.models_server import ProveedorUsuario, ServerBase
@@ -38,7 +39,9 @@ def _url_para_bbdd(url: str, nombre: str) -> str:
 # DB de prueba del servidor (independiente de la DB local).
 TEST_SERVER_DATABASE_URL = os.environ.get(
     "TEST_DATABASE_URL_SERVER",
-    _url_para_bbdd(os.environ.get("DATABASE_URL", "postgresql+asyncpg://sqlman:7767@localhost:5432/balansoft_ws"), "balansoft_ws_server_test"),
+    # Igual que conftest.py: se deriva de la configuración (DATABASE_URL / .env),
+    # sin credenciales escritas en el código.
+    _url_para_bbdd(settings.database_url, "balansoft_ws_server_test"),
 )
 
 
