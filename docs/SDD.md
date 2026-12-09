@@ -170,7 +170,7 @@ Estas reglas son fijas. Vienen de `docs/CONSTITUTION.md`, `docs/MODELO_ESTANDAR.
 | Suposición | Los dispositivos no deciden sobre el boleto | AR-006. |
 | Riesgo | Rate limiting no compartido entre workers (D5) | Redis pendiente. |
 | Riesgo | Desviaciones entre la documentación y el código | §9.2.3 (14 puntos abiertos). |
-| Riesgo | Consultas de sincronización sin filtro `id_empresa` | §9.2.3 #11; contradice REG-05. |
+| Riesgo | Consultas sin filtro `id_empresa` | §9.2.3 #11: corregido en la búsqueda de producto; la numeración sigue global por la UNIQUE de `numero_boleto`. |
 
 `[PENDIENTE: suposiciones de red (latencia/ancho de banda con la central), volumen esperado por estación y política de reloj/NTP en las estaciones.]`
 
@@ -837,7 +837,7 @@ Los módulos registran sus rutas en `API_ROUTERS` (local) o `SERVER_ROUTERS` (ce
 | Licencia | Firma Ed25519 verificada con `LICENSE_PUBLIC_KEY_PATH`; anti-replay con `nonce`/`server_time`. |
 | Sesiones | Tope `DEMO`=3; el resto según `max_sesiones`. |
 
-Brechas de autorización conocidas (§9.2.3): **#10** `SUPERVISOR` (corregido el 2026-12-09: ahora solo ADMIN); **#11** consultas de `sync_service` por PK sin `id_empresa`. `[PENDIENTE: decidir la corrección de ambas y añadir tests de aislamiento.]`
+Brechas de autorización conocidas (§9.2.3): **#10** `SUPERVISOR` (corregido el 2026-12-09: ahora solo ADMIN); **#11** búsqueda de producto sin `id_empresa` (corregido el 2026-12-09; la numeración de `sync_service` sigue global por la UNIQUE de `numero_boleto`). `[PENDIENTE: decidir la corrección de ambas y añadir tests de aislamiento.]`
 
 ### 7.2 Protección de datos sensibles
 
@@ -994,7 +994,7 @@ Las contradicciones deben resolverse en los documentos de origen. Este SDD solo 
 | 8 | Indicadores | `DISPOSITIVOS.md`: salida esclava, puerto no editable. | Entidad propia + vínculo (`indicador_bridge.py`, migración 034). |
 | 9 | Entorno | `MANEJO_DB.md`: `/api/v1/entorno`. | `/api/v1/environment`. |
 | 10 | Roles | 3 roles. | **Corregido (2026-12-09):** `pesajes.py` y `dependencies.py` ya no usan `SUPERVISOR`; solo ADMIN. |
-| 11 | Multi-tenancy | Toda consulta con `id_empresa`. | `sync_service.py` (`_asignar_numero_boleto`, `_registrar_kardex`, `_aplicar_tolerancia`) consulta por PK sin filtro. |
+| 11 | Multi-tenancy | Toda consulta con `id_empresa`. | **Corregido (2026-12-09):** `_registrar_kardex` y `_aplicar_tolerancia` (`weighing_service.py`) filtran el producto por `id_empresa` (`tests/test_weighing_aislamiento_producto.py`). `sync_service._asignar_numero_boleto` sigue leyendo todos los números **a propósito**: `numero_boleto` es UNIQUE global y un máximo por empresa provocaría colisiones. |
 | 12 | Documentos | `IMPLEMENTADO.md` vigente; `CONTRADICCIONES.md` exigido. | `IMPLEMENTADO.md` eliminado con el legado (2026-12-09); `CONTRADICCIONES.md` no existe. |
 | 13 | Atajos | `Alt+I` = inventario (`INPUTS_MAP`) / ingresos (`NAV`). | Colisión pendiente. |
 | 14 | Pendientes | D5, D7, D8, P1/P3–P8, T10b. | Sin cerrar. |

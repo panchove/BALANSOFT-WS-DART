@@ -22,6 +22,10 @@ class SyncService:
         """Genera numero_boleto (TA-XXXXXX) si el item offline no lo trae."""
         if pesaje.numero_boleto:
             return
+        # Sin filtro por id_empresa A PROPÓSITO: numero_boleto es UNIQUE global
+        # (balansoft-ws-local.sql + migración 003). Si el máximo fuese por
+        # empresa, dos empresas generarían el mismo TA-… y el INSERT fallaría.
+        # Solo se leen los números, no datos de otra empresa.
         rows = (await db.execute(select(BoletoPesaje.numero_boleto))).scalars().all()
         max_numero = 0
         for numero in rows:

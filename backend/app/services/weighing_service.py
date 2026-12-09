@@ -473,7 +473,10 @@ class WeighingService:
             return None
         producto = (
             await db.execute(
-                select(Producto).where(Producto.id_producto == pesaje.id_producto)
+                select(Producto).where(
+                    Producto.id_producto == pesaje.id_producto,
+                    Producto.id_empresa == pesaje.id_empresa,
+                )
             )
         ).scalar_one_or_none()
         if producto is None or producto.tolerancia is None:
@@ -517,7 +520,10 @@ class WeighingService:
             return
         producto = (
             await db.execute(
-                select(Producto).where(Producto.id_producto == pesaje.id_producto)
+                select(Producto).where(
+                    Producto.id_producto == pesaje.id_producto,
+                    Producto.id_empresa == pesaje.id_empresa,
+                )
             )
         ).scalar_one_or_none()
         if producto is None or not producto.es_kardex:
