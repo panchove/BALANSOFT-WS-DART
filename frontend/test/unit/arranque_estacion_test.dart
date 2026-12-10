@@ -1,7 +1,6 @@
-import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:balansoft_ws/frontend/lib/core/utils/arranque_estacion.dart';
+import 'package:balansoft_ws/core/utils/arranque_estacion.dart';
 
 void main() {
   group('destinoSegunEstadoEstacion', () {
